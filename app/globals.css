@@ -37,16 +37,6 @@
   html {
     scroll-behavior: smooth;
   }
-  /* Hide default cursor when custom cursor is active */
-  @media (min-width: 1024px) {
-    body {
-      cursor: none;
-    }
-    a,
-    button {
-      cursor: none;
-    }
-  }
 }
 
 /* Added glitch animation keyframes */

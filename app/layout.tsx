@@ -3,9 +3,6 @@ import type { Metadata } from "next"
 import { Inter, VT323 } from "next/font/google"
 import "./globals.css"
 import { cn } from "@/lib/utils"
-import { CustomCursor } from "@/components/custom-cursor"
-import { ThemeSwitcher } from "@/components/theme-switcher"
-import { TerminalOverlay } from "@/components/terminal-overlay"
 import { KonamiEasterEgg } from "@/components/konami-easter-egg"
 import { MatrixRain } from "@/components/matrix-rain"
 
@@ -35,9 +32,6 @@ export default function RootLayout({
     <html lang="en">
       <body className={cn("min-h-screen bg-background font-sans antialiased", fontSans.variable, fontPixel.variable)}>
         <MatrixRain />
-        <CustomCursor />
-        <ThemeSwitcher />
-        <TerminalOverlay />
         <KonamiEasterEgg />
         <div className="relative z-10">{children}</div>
       </body>

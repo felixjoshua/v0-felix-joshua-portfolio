@@ -3,14 +3,22 @@ import { Briefcase } from "lucide-react"
 
 const experiences = [
   {
-    role: "Social Media & Content Lead",
-    company: "@SolGenZ (Closed)",
-    period: "Aug 2024 – Oct 2024",
+    role: "Machine Learning Developer Intern",
+    company: "Universitas Pertamina | UPeraisal Internal PKM Program",
+    location: "South Jakarta",
+    period: "Apr 2026 – Sep 2026",
   },
   {
-    role: "IT Support (Intern)",
-    company: "PT. JEVANS PUTRA MANDIRI",
-    period: "Mar 2024 – May 2024",
+    role: "Data Science & Generative AI Intern",
+    company: "PT Mitra Talenta Group (Celerates)",
+    location: "South Jakarta · Remote",
+    period: "Sep 2025 – Dec 2025",
+  },
+  {
+    role: "X Research Analyst & Content Lead",
+    company: "SolGenZ | Australia-based Solana Web3 Project (Closed)",
+    location: "Remote · Contract",
+    period: "Aug 2024 – Oct 2024",
   },
 ]
 
@@ -20,16 +28,17 @@ export function ExperienceSection() {
       <p className="font-pixel text-2xl uppercase text-muted-foreground">Work Experience</p>
       <div className="mt-6 grid gap-6">
         {experiences.map((exp) => (
-          <Card key={exp.company} className="bg-secondary/30 border-l-4 border-primary">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-xl font-bold">{exp.role}</CardTitle>
+          <Card key={exp.company} className="border-l-4 border-primary bg-secondary/30">
+            <CardHeader className="flex flex-col gap-2 pb-2 sm:flex-row sm:items-center sm:justify-between">
+              <CardTitle className="text-xl font-bold">{exp.company}</CardTitle>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Briefcase className="h-4 w-4" />
-                <span>{exp.company}</span>
+                <Briefcase className="h-4 w-4 shrink-0" />
+                <span>{exp.period}</span>
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-muted-foreground">{exp.period}</p>
+              <p className="font-medium">{exp.role}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{exp.location}</p>
             </CardContent>
           </Card>
         ))}
