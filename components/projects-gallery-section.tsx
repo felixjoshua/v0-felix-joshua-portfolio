@@ -1,4 +1,14 @@
-import { ExternalLink, Github, Images } from "lucide-react"
+"use client"
+
+import { useState } from "react"
+import { ChevronLeft, ChevronRight, Github, Images } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog"
 
 const projects = [
   {
@@ -52,6 +62,19 @@ const projects = [
 ]
 
 export function ProjectsGallerySection() {
+  const [activePreview, setActivePreview] = useState<{
+    project: (typeof projects)[number]
+    index: number
+  } | null>(null)
+
+  function movePreview(direction: -1 | 1) {
+    setActivePreview((current) => {
+      if (!current) return current
+      const total = current.project.previews.length
+      return { ...current, index: (current.index + direction + total) % total }
+    })
+  }
+
   return (
     <section id="projects" aria-labelledby="projects-heading">
       <p className="font-pixel text-2xl uppercase text-muted-foreground">Project Gallery</p>
@@ -61,13 +84,13 @@ export function ProjectsGallerySection() {
           <article key={project.number} className={`overflow-hidden rounded-lg border bg-secondary/30 ${project.number === "02" ? "md:col-span-2" : ""}`}>
             <div className="grid grid-cols-2 gap-1 bg-background p-1">
               {project.previews.map((preview, index) => (
-                <a
+                <button
+                  type="button"
                   key={preview.src}
-                  href={preview.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`block overflow-hidden rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${project.previews.length === 1 ? "col-span-2" : ""}`}
-                  aria-label={`Open ${project.title} preview ${index + 1} in a new tab`}
+                  onClick={() => setActivePreview({ project, index })}
+                  aria-haspopup="dialog"
+                  aria-label={`View ${project.title} image ${index + 1} of ${project.previews.length}`}
+                  className={`block overflow-hidden rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${project.previews.length === 1 ? "col-span-2" : ""}`}
                 >
                   <img
                     src={preview.src}
@@ -75,7 +98,7 @@ export function ProjectsGallerySection() {
                     loading="lazy"
                     className={`${project.number === "02" ? "h-auto w-full object-contain" : "aspect-[16/10] w-full object-cover object-top"} transition-transform duration-300 hover:scale-[1.03]`}
                   />
-                </a>
+                </button>
               ))}
             </div>
             <div className="p-5">
@@ -89,14 +112,14 @@ export function ProjectsGallerySection() {
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
               <p className="mt-4 text-xs font-medium text-foreground/70">{project.stack}</p>
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                <a
-                  href={project.previews[0].src}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => setActivePreview({ project, index: 0 })}
+                  aria-haspopup="dialog"
                   className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  View preview <ExternalLink aria-hidden="true" className="size-4" />
-                </a>
+                  View preview <Images aria-hidden="true" className="size-4" />
+                </button>
                 <a
                   href={project.repo}
                   target="_blank"
@@ -111,6 +134,71 @@ export function ProjectsGallerySection() {
           </article>
         ))}
       </div>
+      <Dialog
+        open={activePreview !== null}
+        onOpenChange={(open) => {
+          if (!open) setActivePreview(null)
+        }}
+      >
+        <DialogContent
+          className="flex h-[90vh] max-h-[900px] w-[min(96vw,1200px)] max-w-none flex-col gap-4 border-none bg-neutral-950 p-4 text-white sm:p-6 [&>button]:text-white [&>button]:opacity-100"
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") {
+              event.preventDefault()
+              movePreview(-1)
+            } else if (event.key === "ArrowRight") {
+              event.preventDefault()
+              movePreview(1)
+            }
+          }}
+        >
+          <DialogTitle className="sr-only">
+            {activePreview?.project.title ?? "Project image preview"}
+          </DialogTitle>
+          <DialogDescription className="sr-only">
+            {activePreview &&
+              `Image ${activePreview.index + 1} of ${activePreview.project.previews.length}`}
+          </DialogDescription>
+          {activePreview && (
+            <>
+              <div className="flex min-h-0 flex-1 items-center justify-center">
+                <img
+                  src={activePreview.project.previews[activePreview.index].src}
+                  alt={activePreview.project.previews[activePreview.index].alt}
+                  className="max-h-full max-w-full object-contain"
+                />
+              </div>
+              {activePreview.project.previews.length > 1 && (
+                <div className="flex items-center justify-between gap-4">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Previous image"
+                    onClick={() => movePreview(-1)}
+                    className="text-white hover:bg-white/10 hover:text-white"
+                  >
+                    <ChevronLeft />
+                  </Button>
+                  <p className="text-sm text-white/80" aria-live="polite">
+                    Image {activePreview.index + 1} of {activePreview.project.previews.length}
+                  </p>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Next image"
+                    onClick={() => movePreview(1)}
+                    className="text-white hover:bg-white/10 hover:text-white"
+                  >
+                    <ChevronRight />
+                  </Button>
+                </div>
+              )}
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   )
 }
