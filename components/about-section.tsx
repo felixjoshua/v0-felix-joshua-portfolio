@@ -9,24 +9,6 @@ export function AboutSection() {
           reliable backend systems, and exploring blockchain technologies.
         </p>
       </div>
-      <div className="mt-8 overflow-hidden rounded-lg border bg-secondary/30">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b p-4">
-          <h2 className="text-lg font-semibold">Curriculum Vitae</h2>
-          <a
-            href="https://blobs.vusercontent.net/blob/Felix_Joshua_Paulus_CV-ATS-ENG-gSaDIThKVt4JwNN0982n8yID7vJTPW.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm font-medium text-primary hover:underline"
-          >
-            Open CV in a new tab
-          </a>
-        </div>
-        <iframe
-          src="https://blobs.vusercontent.net/blob/Felix_Joshua_Paulus_CV-ATS-ENG-gSaDIThKVt4JwNN0982n8yID7vJTPW.pdf#view=FitH"
-          title="Felix Joshua Paulus CV preview"
-          className="h-[560px] w-full bg-background"
-        />
-      </div>
     </section>
   )
 }

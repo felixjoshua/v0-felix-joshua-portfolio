@@ -21,7 +21,7 @@ const projects = [
       "CV-to-job matching app that extracts resume text, compares skills and semantic similarity, and offers match scores and improvement recommendations.",
     stack: "Next.js · TypeScript · FastAPI · scikit-learn",
     previews: [
-      { src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/p2revisi-KHJ3qaRI8kAiOCPA5oXYmKJfUSE0E2.jpg", alt: "CS SCAN CV analysis preview showing a 75.93% match score, skill gaps, matched skills, and recommendations" },
+      { src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-77rUAvfeGzXdWEtJRmveo8gHQh8Z3v.png", alt: "CS SCAN architecture diagram showing CV extraction, backend analysis, embedding and keyword matching, skill gaps, and result generation" },
     ],
   },
   {
@@ -54,7 +54,7 @@ export function ProjectsGallerySection() {
       <h2 id="projects-heading" className="sr-only">Project Gallery</h2>
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         {projects.map((project) => (
-          <article key={project.number} className="overflow-hidden rounded-lg border bg-secondary/30">
+          <article key={project.number} className={`overflow-hidden rounded-lg border bg-secondary/30 ${project.number === "02" ? "md:col-span-2" : ""}`}>
             <div className="grid grid-cols-2 gap-1 bg-background p-1">
               {project.previews.map((preview, index) => (
                 <a
@@ -69,7 +69,7 @@ export function ProjectsGallerySection() {
                     src={preview.src}
                     alt={preview.alt}
                     loading="lazy"
-                    className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 hover:scale-[1.03]"
+                    className={`${project.number === "02" ? "h-auto w-full object-contain" : "aspect-[16/10] w-full object-cover object-top"} transition-transform duration-300 hover:scale-[1.03]`}
                   />
                 </a>
               ))}

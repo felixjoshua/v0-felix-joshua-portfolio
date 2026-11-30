@@ -5,7 +5,7 @@ import { ExperienceSection } from "@/components/experience-section"
 import { ProjectsGallerySection } from "@/components/projects-gallery-section"
 import { CertificationsSection } from "@/components/certifications-section"
 import { ContactSection } from "@/components/contact-section"
-import { ProjectsCTA } from "@/components/projects-cta"
+import { CVPreviewCTA, ProjectsCTA } from "@/components/projects-cta"
 import { ArticlesCTA } from "@/components/articles-cta"
 
 export default function PortfolioPage() {
@@ -28,6 +28,7 @@ export default function PortfolioPage() {
           <aside className="hidden lg:block lg:w-1/3 xl:w-1/4 sticky top-12 h-screen">
             <div className="space-y-8">
               <ProjectsCTA />
+              <CVPreviewCTA />
               <ArticlesCTA />
             </div>
           </aside>
