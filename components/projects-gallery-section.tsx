@@ -21,8 +21,7 @@ const projects = [
       "CV-to-job matching app that extracts resume text, compares skills and semantic similarity, and offers match scores and improvement recommendations.",
     stack: "Next.js · TypeScript · FastAPI · scikit-learn",
     previews: [
-      { src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/p2-1-SZcrmnThko6MJbIy6fqc0TQnjhlkTL.jpg", alt: "CS SCAN CV and job matching results" },
-      { src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/p2-2-xIrICg51GLltPPJ22YlXWojnQTaOF2.jpg", alt: "CS SCAN resume analysis screen" },
+      { src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/p2revisi-KHJ3qaRI8kAiOCPA5oXYmKJfUSE0E2.jpg", alt: "CS SCAN CV analysis preview showing a 75.93% match score, skill gaps, matched skills, and recommendations" },
     ],
   },
   {
