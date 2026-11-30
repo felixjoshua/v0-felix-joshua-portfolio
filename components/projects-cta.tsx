@@ -15,7 +15,7 @@ export function CVPreviewCTA() {
         <CardDescription className="text-xs text-foreground/70">CV preview</CardDescription>
       </CardHeader>
       <iframe
-        src="https://drive.google.com/file/d/1XRWQS5YqOfsCXIsbVWxmKavyf-ib05Ok/preview"
+        src="https://drive.google.com/file/d/1az8SbvONbrvXOcPdgMx998wrLaqoYp4G/preview"
         title="Felix Joshua Paulus CV preview from Google Drive"
         className="h-[480px] w-full bg-background"
         loading="lazy"
@@ -24,7 +24,7 @@ export function CVPreviewCTA() {
       <CardFooter className="border-t border-border p-3">
         <Button asChild variant="outline" className="w-full">
           <a
-            href="https://drive.google.com/file/d/1XRWQS5YqOfsCXIsbVWxmKavyf-ib05Ok/view?usp=sharing"
+            href="https://drive.google.com/file/d/1az8SbvONbrvXOcPdgMx998wrLaqoYp4G/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
           >
