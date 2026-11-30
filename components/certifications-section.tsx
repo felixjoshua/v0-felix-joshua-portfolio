@@ -1,4 +1,4 @@
-import { ArrowUpRight, Award } from "lucide-react"
+import { ArrowUpRight, Award, ChevronDown } from "lucide-react"
 
 const binanceCertificate = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/felix_binance-cq5jM8GMfUYfJegnvgYfUlWxcFwe7C.png"
 
@@ -32,20 +32,39 @@ export function CertificationsSection() {
       <p className="font-pixel text-2xl uppercase text-muted-foreground">Certifications</p>
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         {certifications.map((cert) => {
+          if (cert.image) {
+            return (
+              <details key={cert.title} className="group rounded-lg border bg-secondary/30 open:md:col-span-2">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+                  <span className="flex items-center gap-3">
+                    <Award aria-hidden="true" className="size-8 shrink-0 text-primary" />
+                    <span>
+                      <span className="block text-lg font-bold text-foreground">{cert.title}</span>
+                      <span className="block text-sm text-muted-foreground">{cert.issuer}</span>
+                    </span>
+                  </span>
+                  <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="border-t p-4 sm:p-5">
+                  <a href={cert.image} target="_blank" rel="noopener noreferrer" aria-label="Open full Binance Academy certificate in a new tab">
+                    <img
+                      src={cert.image}
+                      alt="Binance Academy certificate of completion for DeFi Deep Dive, awarded to Felix Joshua Paulus"
+                      loading="lazy"
+                      className="mx-auto block max-h-[70vh] w-full rounded-md object-contain"
+                    />
+                  </a>
+                </div>
+              </details>
+            )
+          }
+
           const content = (
             <>
-              {cert.image ? (
-                <img
-                  src={cert.image}
-                  alt="Binance Academy certificate of completion for DeFi Deep Dive, awarded to Felix Joshua Paulus"
-                  className="mb-4 aspect-[1.42] w-full rounded-md object-cover"
-                />
-              ) : (
-                <Award className="mb-3 h-8 w-8 text-primary" />
-              )}
+              <Award aria-hidden="true" className="mb-3 size-8 text-primary" />
               <h3 className="text-lg font-bold text-foreground">{cert.title}</h3>
               <p className="text-sm text-muted-foreground">{cert.issuer}</p>
-              {cert.link && <ArrowUpRight className="absolute right-5 top-5 h-5 w-5 text-muted-foreground transition-transform group-hover:rotate-45 group-hover:text-primary" />}
+              {cert.link && <ArrowUpRight aria-hidden="true" className="absolute right-5 top-5 size-5 text-muted-foreground transition-transform group-hover:rotate-45 group-hover:text-primary" />}
             </>
           )
 

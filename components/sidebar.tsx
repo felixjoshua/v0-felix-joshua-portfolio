@@ -1,12 +1,13 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Home, User, Briefcase, Mail, Award } from "lucide-react"
+import { Home, User, Briefcase, Mail, Award, Images } from "lucide-react"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 
 const navItems = [
   { href: "#home", icon: Home, label: "Home" },
   { href: "#about", icon: User, label: "About" },
   { href: "#experience", icon: Briefcase, label: "Experience" },
+  { href: "#projects", icon: Images, label: "Projects" },
   { href: "#certifications", icon: Award, label: "Certifications" },
   { href: "#contact", icon: Mail, label: "Contact" },
 ]

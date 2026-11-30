@@ -2,6 +2,7 @@ import { Sidebar } from "@/components/sidebar"
 import { HeroSection } from "@/components/hero-section"
 import { AboutSection } from "@/components/about-section"
 import { ExperienceSection } from "@/components/experience-section"
+import { ProjectsGallerySection } from "@/components/projects-gallery-section"
 import { CertificationsSection } from "@/components/certifications-section"
 import { ContactSection } from "@/components/contact-section"
 import { ProjectsCTA } from "@/components/projects-cta"
@@ -18,6 +19,7 @@ export default function PortfolioPage() {
             <HeroSection />
             <AboutSection />
             <ExperienceSection />
+            <ProjectsGallerySection />
             <CertificationsSection />
             <ContactSection />
           </div>
