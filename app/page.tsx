@@ -22,6 +22,11 @@ export default function PortfolioPage() {
             <ProjectsGallerySection />
             <CertificationsSection />
             <ContactSection />
+            <aside aria-label="More links" className="flex flex-col gap-6 lg:hidden">
+              <ProjectsCTA />
+              <CVCTA />
+              <ArticlesCTA />
+            </aside>
           </div>
 
           {/* Right Sidebar for CTA */}
