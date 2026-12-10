@@ -17,16 +17,16 @@ export default function PortfolioPage() {
           {/* Main Content Column */}
           <div className="w-full lg:w-2/3 xl:w-3/4 lg:pr-12 space-y-24 md:space-y-32">
             <HeroSection />
-            <AboutSection />
-            <ExperienceSection />
-            <ProjectsGallerySection />
-            <CertificationsSection />
-            <ContactSection />
             <aside aria-label="More links" className="flex flex-col gap-6 lg:hidden">
               <ProjectsCTA />
               <CVCTA />
               <ArticlesCTA />
             </aside>
+            <AboutSection />
+            <ExperienceSection />
+            <ProjectsGallerySection />
+            <CertificationsSection />
+            <ContactSection />
           </div>
 
           {/* Right Sidebar for CTA */}
