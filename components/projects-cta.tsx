@@ -14,7 +14,7 @@ export function CVCTA() {
       <CardFooter>
         <Button asChild className="w-full bg-primary hover:bg-primary/90">
           <a
-            href="https://drive.google.com/file/d/1iAkUO69E-4II25DU2A0e8RcjKS6ebAr7/view?usp=sharing"
+            href="https://drive.google.com/file/d/1baIgCU2DAPmfJoTOAqiPCSZ9rJaiQN5j/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
           >
